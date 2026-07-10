@@ -1,0 +1,40 @@
+<div class="blog section-padding">
+  <div class="page-width">
+    <h1 class="section-heading" style="text-align:center">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by 12 -%}
+      <div class="blog__grid">
+        {%- for article in blog.articles -%}
+          <article class="article-card">
+            <a href="{{ article.url }}" class="article-card__media">
+              {%- if article.image -%}
+                <img
+                  src="{{ article.image | image_url: width: 600 }}"
+                  alt="{{ article.image.alt | escape }}"
+                  width="600"
+                  height="{{ 600 | divided_by: article.image.aspect_ratio | round }}"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </a>
+            <div class="article-card__info">
+              <p class="article-card__meta">{{ article.published_at | date: format: 'month_day_year' }}</p>
+              <h2 class="article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+              <a href="{{ article.url }}" class="link link--arrow">{{ 'blogs.article.read_more' | t }} {% render 'icon', name: 'arrow-right', size: 14 %}</a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "section",
+  "class": "section-main-blog",
+  "settings": []
+}
+{% endschema %}

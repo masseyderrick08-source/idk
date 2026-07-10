@@ -1,0 +1,257 @@
+{
+  "general": {
+    "meta": {
+      "page": "Página {{ page }}"
+    },
+    "accessibility": {
+      "skip_to_content": "Ir al contenido",
+      "menu": "Menú",
+      "main_menu": "Menú principal",
+      "close": "Cerrar"
+    },
+    "navigation": {
+      "view_all": "Ver todo"
+    },
+    "search": {
+      "title": "Buscar",
+      "placeholder": "Busca en nuestra tienda…",
+      "submit": "Buscar",
+      "results_title": "Resultados para \"{{ terms }}\"",
+      "no_results": "No hay resultados para \"{{ terms }}\". ¡Prueba otra búsqueda!",
+      "results_count": {
+        "one": "{{ count }} resultado",
+        "other": "{{ count }} resultados"
+      }
+    },
+    "pagination": {
+      "label": "Paginación",
+      "previous": "Página anterior",
+      "next": "Página siguiente"
+    },
+    "countdown": {
+      "days": "Días",
+      "hours": "Hrs",
+      "minutes": "Min",
+      "seconds": "Seg"
+    },
+    "404": {
+      "title": "Ups — esta página se escapó",
+      "subtext": "La página que buscas no existe. Seguramente usó Teletransporte.",
+      "cta": "Seguir comprando"
+    },
+    "password_page": {
+      "opening_soon": "Algo muy acogedor llegará pronto. ¡Sé el primero en enterarte!",
+      "notify_me": "Avísame",
+      "password_link": "Entrar a la tienda con contraseña",
+      "password_placeholder": "Tu contraseña",
+      "enter": "Entrar"
+    }
+  },
+  "newsletter": {
+    "email_placeholder": "Tu correo electrónico",
+    "submit": "Suscribirme",
+    "success": "¡Gracias por suscribirte! Revisa tu bandeja de entrada."
+  },
+  "popup": {
+    "dismiss": "No gracias, pagaré el precio completo"
+  },
+  "footer": {
+    "payment_methods": "Métodos de pago",
+    "rights": "Todos los derechos reservados."
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Añadir al carrito",
+      "added": "¡Añadido! ✓",
+      "sold_out": "Agotado",
+      "unavailable": "No disponible",
+      "choose_options": "Elegir opciones",
+      "price": "Precio",
+      "regular_price": "Precio habitual",
+      "save_percent": "Ahorra {{ percent }}%",
+      "quantity": "Cantidad",
+      "in_stock": "En stock — listo para enviar",
+      "only_left": {
+        "one": "¡Solo queda 1 en stock — pide pronto!",
+        "other": "¡Solo quedan {{ count }} en stock — pide pronto!"
+      },
+      "include_taxes": "Impuestos incluidos.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al pagar.",
+      "media_thumbnail": "Cargar imagen {{ index }}",
+      "rating_label": "Valorado con {{ rating }} de 5 estrellas",
+      "reviews_count": {
+        "one": "{{ count }} reseña",
+        "other": "{{ count }} reseñas"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "list_title": "Colecciones",
+      "empty": "No se encontraron productos en esta colección.",
+      "browse_all": "Ver todos los productos",
+      "products_count": {
+        "one": "{{ count }} producto",
+        "other": "{{ count }} productos"
+      }
+    },
+    "sorting": {
+      "title": "Ordenar por"
+    },
+    "filters": {
+      "title": "Filtrar",
+      "from": "Desde",
+      "to": "Hasta",
+      "clear": "Borrar todo",
+      "apply": "Aplicar"
+    }
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "Ver todo",
+      "placeholder_title": "Producto de ejemplo"
+    },
+    "testimonials": {
+      "verified": "Compra verificada"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Tu carrito",
+      "empty": "Tu carrito está vacío — ¡vamos a arreglarlo!",
+      "continue_shopping": "Seguir comprando",
+      "subtotal": "Subtotal",
+      "checkout": "Pago seguro",
+      "update": "Actualizar carrito",
+      "note": "Nota del pedido",
+      "quantity": "Cantidad",
+      "increase": "Aumentar cantidad",
+      "decrease": "Reducir cantidad",
+      "remove": "Eliminar artículo",
+      "taxes_note": "Impuestos y envío calculados al pagar.",
+      "secure_checkout": "Pago seguro",
+      "easy_returns": "Devoluciones de 30 días",
+      "error": "No se pudo añadir al carrito. Inténtalo de nuevo."
+    },
+    "free_shipping": {
+      "empty": "¡Envío gratis en pedidos superiores a {{ amount }}!",
+      "remaining_html": "¡Te faltan solo <strong>{{ amount }}</strong> para el envío GRATIS!",
+      "unlocked": "🎉 ¡Felicidades! ¡Has desbloqueado el envío GRATIS!"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Leer más",
+      "comments": {
+        "one": "{{ count }} comentario",
+        "other": "{{ count }} comentarios"
+      },
+      "comment_form_title": "Deja un comentario",
+      "comment_label": "Comentario",
+      "comment_submit": "Publicar comentario",
+      "comment_success": "¡Tu comentario se publicó correctamente!",
+      "comment_error": "No se pudo publicar tu comentario. Revisa el formulario e inténtalo de nuevo."
+    }
+  },
+  "contact": {
+    "name": "Nombre",
+    "email": "Correo electrónico",
+    "message": "Mensaje",
+    "send": "Enviar mensaje",
+    "success": "¡Gracias por escribirnos! Te responderemos en menos de 24 horas."
+  },
+  "customer": {
+    "account": {
+      "title": "Cuenta",
+      "welcome": "Hola, {{ name }}",
+      "log_out": "Cerrar sesión",
+      "view_addresses": "Ver direcciones",
+      "order_history": "Historial de pedidos",
+      "no_orders": "Todavía no has realizado ningún pedido.",
+      "return": "Volver a la cuenta"
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "submit": "Iniciar sesión",
+      "new_customer": "¿Eres nuevo?",
+      "create_account": "Crear una cuenta"
+    },
+    "recover": {
+      "title": "Restablecer tu contraseña",
+      "subtext": "Introduce tu correo y te enviaremos un enlace para restablecer tu contraseña.",
+      "success": "Si ese correo existe en nuestro sistema, te hemos enviado un enlace de restablecimiento.",
+      "submit": "Enviar enlace",
+      "cancel": "Volver a iniciar sesión"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "submit": "Crear cuenta",
+      "have_account": "¿Ya tienes cuenta? Inicia sesión"
+    },
+    "activate": {
+      "title": "Activar cuenta",
+      "subtext": "Crea tu contraseña para activar tu cuenta.",
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Activar cuenta",
+      "decline": "Rechazar invitación"
+    },
+    "reset": {
+      "title": "Restablecer contraseña",
+      "subtext": "Introduce una nueva contraseña para {{ email }}.",
+      "new_password": "Nueva contraseña",
+      "submit": "Restablecer contraseña"
+    },
+    "orders": {
+      "order_number": "Pedido",
+      "date": "Fecha",
+      "payment_status": "Estado del pago",
+      "fulfillment_status": "Estado del envío",
+      "total": "Total"
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "cancelled": "Pedido cancelado el {{ date }}",
+      "product": "Producto",
+      "price": "Precio",
+      "fulfilled_at": "Enviado",
+      "track_shipment": "Seguir envío",
+      "shipping": "Envío",
+      "tax": "Impuestos",
+      "billing_address": "Dirección de facturación",
+      "shipping_address": "Dirección de envío"
+    },
+    "addresses": {
+      "title": "Direcciones",
+      "add_new": "Añadir nueva dirección",
+      "save": "Guardar dirección",
+      "default": "Predeterminada",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Seguro que quieres eliminar esta dirección?",
+      "set_default": "Establecer como dirección predeterminada",
+      "address1": "Dirección",
+      "address2": "Apartamento, suite, etc.",
+      "city": "Ciudad",
+      "zip": "Código postal",
+      "country": "País / Región",
+      "province": "Provincia / Estado",
+      "phone": "Teléfono"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "¡Aquí tienes tu tarjeta regalo de {{ value }} para {{ shop }}!",
+      "subtext": "Tu tarjeta regalo",
+      "expired": "Esta tarjeta regalo ha caducado.",
+      "remaining_html": "Saldo restante: {{ balance }}",
+      "how_to_use": "Usa este código al pagar para canjear tu tarjeta regalo.",
+      "shop_link": "Empezar a comprar",
+      "print": "Imprimir"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  {%- assign gift_card_value = gift_card.initial_value | money -%}
+  <title>{{ 'gift_cards.issued.title' | t: value: gift_card_value, shop: shop.name }}</title>
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  <style>
+    body { background: #fffaf3; font-family: sans-serif; }
+    .gift-card { max-width: 480px; margin: 40px auto; padding: 32px; background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.08); text-align: center; }
+    .gift-card__amount { font-size: 42px; font-weight: 700; margin: 16px 0; }
+    .gift-card__code { font-size: 22px; letter-spacing: 3px; padding: 14px 20px; border: 2px dashed #ccc; border-radius: 10px; display: inline-block; margin: 16px 0; }
+    .gift-card__actions { margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="gift-card">
+    <h1>{{ shop.name }}</h1>
+    <p>{{ 'gift_cards.issued.subtext' | t }}</p>
+    <p class="gift-card__amount">{{ gift_card.initial_value | money }}</p>
+    {%- if gift_card.enabled == false or gift_card.expired -%}
+      <p>{{ 'gift_cards.issued.expired' | t }}</p>
+    {%- endif -%}
+    {%- if gift_card.balance != gift_card.initial_value -%}
+      <p>{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}</p>
+    {%- endif -%}
+    <p class="gift-card__code">{{ gift_card.code | format_code }}</p>
+    <p>{{ 'gift_cards.issued.how_to_use' | t }}</p>
+    <div class="gift-card__actions">
+      <a class="btn" href="{{ shop.url }}" target="_blank" rel="noopener">{{ 'gift_cards.issued.shop_link' | t }}</a>
+      <button class="btn btn--secondary" onclick="window.print()">{{ 'gift_cards.issued.print' | t }}</button>
+    </div>
+  </div>
+</body>
+</html>

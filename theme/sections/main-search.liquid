@@ -1,0 +1,72 @@
+<div class="search-page section-padding">
+  <div class="page-width">
+    <h1 class="section-heading" style="text-align:center">
+      {%- if search.performed -%}
+        {{ 'general.search.results_title' | t: terms: search.terms }}
+      {%- else -%}
+        {{ 'general.search.title' | t }}
+      {%- endif -%}
+    </h1>
+
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ 'general.search.placeholder' | t }}"
+        aria-label="{{ 'general.search.placeholder' | t }}"
+        class="field__input"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="btn">{{ 'general.search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <div class="collection__empty">
+          <p>{{ 'general.search.no_results' | t: terms: search.terms }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'collections.general.browse_all' | t }}</a>
+        </div>
+      {%- else -%}
+        <p class="collection__count" style="text-align:center">{{ 'general.search.results_count' | t: count: search.results_count }}</p>
+        {%- paginate search.results by 24 -%}
+          <div class="product-grid product-grid--4">
+            {%- for item in search.results -%}
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {% render 'product-card', card_product: item %}
+                {%- when 'article' -%}
+                  <div class="product-card">
+                    <a href="{{ item.url }}" class="product-card__media">
+                      {%- if item.image -%}
+                        <img src="{{ item.image | image_url: width: 540 }}" alt="{{ item.title | escape }}" class="product-card__image" width="540" height="{{ 540 | divided_by: item.image.aspect_ratio | round }}" loading="lazy">
+                      {%- endif -%}
+                    </a>
+                    <div class="product-card__info">
+                      <h3 class="product-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+                    </div>
+                  </div>
+                {%- when 'page' -%}
+                  <div class="product-card">
+                    <div class="product-card__info">
+                      <h3 class="product-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+                    </div>
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Search page",
+  "tag": "section",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

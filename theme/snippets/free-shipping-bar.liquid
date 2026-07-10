@@ -1,0 +1,27 @@
+{%- comment -%}
+  Renders the free shipping progress bar based on cart total.
+{%- endcomment -%}
+{%- if settings.show_free_shipping_bar and settings.free_shipping_threshold > 0 -%}
+  {%- liquid
+    assign threshold = settings.free_shipping_threshold | times: 100
+    assign remaining = threshold | minus: cart.total_price
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+    if progress > 100
+      assign progress = 100
+    endif
+  -%}
+  <div class="free-shipping-bar{% if remaining <= 0 %} free-shipping-bar--unlocked{% endif %}">
+    <p class="free-shipping-bar__text">
+      {%- if cart.item_count == 0 -%}
+        {{ 'cart.free_shipping.empty' | t: amount: threshold | money }}
+      {%- elsif remaining > 0 -%}
+        {{ 'cart.free_shipping.remaining_html' | t: amount: remaining | money }}
+      {%- else -%}
+        {{ 'cart.free_shipping.unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div class="free-shipping-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+      <div class="free-shipping-bar__progress" style="width: {{ progress }}%"></div>
+    </div>
+  </div>
+{%- endif -%}

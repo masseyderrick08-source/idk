@@ -1,0 +1,48 @@
+<div class="customer section-padding">
+  <div class="page-width page-width--narrow">
+    <h1 class="section-heading" style="text-align:center">{{ 'customer.login.title' | t }}</h1>
+
+    <div class="customer__box" id="login">
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}
+          <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label" for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+        </div>
+        {%- if form.password_needed -%}
+          <div class="field">
+            <label class="field__label" for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+            <input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+          </div>
+          <a href="#recover" class="link customer__forgot">{{ 'customer.login.forgot_password' | t }}</a>
+        {%- endif -%}
+        <button type="submit" class="btn btn--full">{{ 'customer.login.submit' | t }}</button>
+        <p class="customer__alt">
+          {{ 'customer.login.new_customer' | t }}
+          <a href="{{ routes.account_register_url }}" class="link">{{ 'customer.login.create_account' | t }}</a>
+        </p>
+      {%- endform -%}
+    </div>
+
+    <div class="customer__box customer__box--recover" id="recover">
+      <h2>{{ 'customer.recover.title' | t }}</h2>
+      <p>{{ 'customer.recover.subtext' | t }}</p>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="newsletter-form__message newsletter-form__message--success" role="status">{{ 'customer.recover.success' | t }}</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label" for="RecoverEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn btn--full">{{ 'customer.recover.submit' | t }}</button>
+        <p class="customer__alt"><a href="#login" class="link">{{ 'customer.recover.cancel' | t }}</a></p>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

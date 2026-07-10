@@ -1,0 +1,44 @@
+<div class="customer section-padding">
+  <div class="page-width">
+    <h1 class="section-heading">{{ 'customer.account.title' | t }}</h1>
+    <p>
+      {{ 'customer.account.welcome' | t: name: customer.first_name }} &middot;
+      <a href="{{ routes.account_logout_url }}" class="link">{{ 'customer.account.log_out' | t }}</a> &middot;
+      <a href="{{ routes.account_addresses_url }}" class="link">{{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})</a>
+    </p>
+
+    <h2>{{ 'customer.account.order_history' | t }}</h2>
+    {%- if customer.orders.size == 0 -%}
+      <p>{{ 'customer.account.no_orders' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'cart.general.continue_shopping' | t }}</a>
+    {%- else -%}
+      {%- paginate customer.orders by 20 -%}
+        <div class="table-wrapper">
+          <table class="customer__table">
+            <thead>
+              <tr>
+                <th>{{ 'customer.orders.order_number' | t }}</th>
+                <th>{{ 'customer.orders.date' | t }}</th>
+                <th>{{ 'customer.orders.payment_status' | t }}</th>
+                <th>{{ 'customer.orders.fulfillment_status' | t }}</th>
+                <th>{{ 'customer.orders.total' | t }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td><a href="{{ order.customer_url }}" class="link">{{ order.name }}</a></td>
+                  <td>{{ order.created_at | date: format: 'month_day_year' }}</td>
+                  <td>{{ order.financial_status_label }}</td>
+                  <td>{{ order.fulfillment_status_label }}</td>
+                  <td>{{ order.total_net_amount | money }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</div>

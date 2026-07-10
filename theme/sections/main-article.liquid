@@ -1,0 +1,66 @@
+<article class="article section-padding">
+  <div class="page-width page-width--narrow">
+    <header class="article__header">
+      <p class="article-card__meta">{{ article.published_at | date: format: 'month_day_year' }} &middot; {{ article.author }}</p>
+      <h1 class="section-heading">{{ article.title | escape }}</h1>
+    </header>
+    {%- if article.image -%}
+      <img
+        src="{{ article.image | image_url: width: 1100 }}"
+        alt="{{ article.image.alt | escape }}"
+        class="article__image"
+        width="{{ article.image.width }}"
+        height="{{ article.image.height }}"
+      >
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="article__comments" id="comments">
+        <h2>{{ 'blogs.article.comments' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="article__comment">
+              <p>{{ comment.content }}</p>
+              <p class="article-card__meta">{{ comment.author }} &middot; {{ comment.created_at | date: format: 'month_day_year' }}</p>
+            </div>
+          {%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'article__comment-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="newsletter-form__message newsletter-form__message--success" role="status">{{ 'blogs.article.comment_success' | t }}</p>
+          {%- elsif form.errors -%}
+            <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ 'blogs.article.comment_error' | t }}</p>
+          {%- endif -%}
+          <h3>{{ 'blogs.article.comment_form_title' | t }}</h3>
+          <div class="contact__row">
+            <div class="field">
+              <label class="field__label" for="CommentAuthor">{{ 'contact.name' | t }}</label>
+              <input class="field__input" type="text" id="CommentAuthor" name="comment[author]" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="CommentEmail">{{ 'contact.email' | t }}</label>
+              <input class="field__input" type="email" id="CommentEmail" name="comment[email]" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="CommentBody">{{ 'blogs.article.comment_label' | t }}</label>
+            <textarea class="field__input" id="CommentBody" name="comment[body]" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn">{{ 'blogs.article.comment_submit' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "section",
+  "class": "section-main-article",
+  "settings": []
+}
+{% endschema %}

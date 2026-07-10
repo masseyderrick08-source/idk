@@ -1,0 +1,75 @@
+<div class="customer section-padding">
+  <div class="page-width">
+    <a href="{{ routes.account_url }}" class="link">&larr; {{ 'customer.account.return' | t }}</a>
+    <h1 class="section-heading">{{ 'customer.order.title' | t: name: order.name }}</h1>
+    <p>{{ 'customer.orders.date' | t }}: {{ order.created_at | date: format: 'month_day_year' }}</p>
+    {%- if order.cancelled -%}
+      <p class="newsletter-form__message newsletter-form__message--error">{{ 'customer.order.cancelled' | t: date: order.cancelled_at | date: format: 'month_day_year' }}</p>
+    {%- endif -%}
+
+    <div class="table-wrapper">
+      <table class="customer__table">
+        <thead>
+          <tr>
+            <th>{{ 'customer.order.product' | t }}</th>
+            <th>{{ 'customer.order.price' | t }}</th>
+            <th>{{ 'cart.general.quantity' | t }}</th>
+            <th>{{ 'customer.orders.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for line_item in order.line_items -%}
+            <tr>
+              <td>
+                {{ line_item.title }}
+                {%- if line_item.fulfillment -%}
+                  <br><small>{{ 'customer.order.fulfilled_at' | t }} {{ line_item.fulfillment.created_at | date: format: 'month_day_year' }}
+                  {%- if line_item.fulfillment.tracking_url %} &middot; <a href="{{ line_item.fulfillment.tracking_url }}" class="link">{{ 'customer.order.track_shipment' | t }}</a>{% endif -%}
+                  </small>
+                {%- endif -%}
+              </td>
+              <td>{{ line_item.final_price | money }}</td>
+              <td>{{ line_item.quantity }}</td>
+              <td>{{ line_item.final_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">{{ 'cart.general.subtotal' | t }}</td>
+            <td>{{ order.line_items_subtotal_price | money }}</td>
+          </tr>
+          {%- for shipping_method in order.shipping_methods -%}
+            <tr>
+              <td colspan="3">{{ 'customer.order.shipping' | t }} ({{ shipping_method.title }})</td>
+              <td>{{ shipping_method.price | money }}</td>
+            </tr>
+          {%- endfor -%}
+          {%- for tax_line in order.tax_lines -%}
+            <tr>
+              <td colspan="3">{{ 'customer.order.tax' | t }} ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%)</td>
+              <td>{{ tax_line.price | money }}</td>
+            </tr>
+          {%- endfor -%}
+          <tr>
+            <td colspan="3"><strong>{{ 'customer.orders.total' | t }}</strong></td>
+            <td><strong>{{ order.total_net_amount | money }} {{ order.currency }}</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="contact__row">
+      <div>
+        <h2>{{ 'customer.order.billing_address' | t }}</h2>
+        <p>{{ 'customer.orders.payment_status' | t }}: {{ order.financial_status_label }}</p>
+        {{ order.billing_address | format_address }}
+      </div>
+      <div>
+        <h2>{{ 'customer.order.shipping_address' | t }}</h2>
+        <p>{{ 'customer.orders.fulfillment_status' | t }}: {{ order.fulfillment_status_label }}</p>
+        {{ order.shipping_address | format_address }}
+      </div>
+    </div>
+  </div>
+</div>

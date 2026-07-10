@@ -1,0 +1,27 @@
+{
+  "current": {
+    "color_text": "#1f2a44",
+    "color_background": "#fffaf3",
+    "color_card": "#ffffff",
+    "color_accent": "#ee4035",
+    "color_accent_text": "#ffffff",
+    "color_secondary": "#ffcb05",
+    "color_sale": "#ee4035",
+    "font_heading": "poppins_n4",
+    "font_body": "assistant_n4",
+    "page_width": 1300,
+    "card_radius": 14,
+    "button_radius": 10,
+    "show_free_shipping_bar": true,
+    "free_shipping_threshold": 50,
+    "show_stock_indicator": true,
+    "low_stock_threshold": 10,
+    "show_quick_add": true,
+    "show_sale_badge": true,
+    "show_vendor": false,
+    "show_rating": true,
+    "show_second_image": true,
+    "cart_type": "drawer",
+    "show_cart_note": false
+  }
+}

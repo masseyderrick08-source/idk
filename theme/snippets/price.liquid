@@ -1,0 +1,37 @@
+{%- comment -%}
+  Renders a price for a product or variant.
+  Accepts:
+  - product: {Object} Product or Variant object
+  - show_badge: {Boolean} show "Save X%" badge (optional)
+  - large: {Boolean} bigger typography for product page (optional)
+{%- endcomment -%}
+{%- liquid
+  assign target = product.selected_or_first_available_variant | default: product
+  assign price = target.price | default: 1999
+  assign compare_price = target.compare_at_price
+  assign on_sale = false
+  if compare_price > price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if large %} price--large{% endif %}{% if on_sale %} price--on-sale{% endif %}" data-price-wrapper>
+  <span class="visually-hidden">{{ 'products.product.price' | t }}</span>
+  <span class="price__current" data-price>{{ price | money }}</span>
+  <span class="price__compare" data-compare-price{% unless on_sale %} hidden{% endunless %}>
+    {%- if compare_price -%}
+      <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+      <s>{{ compare_price | money }}</s>
+    {%- endif -%}
+  </span>
+  {%- if show_badge -%}
+    {%- liquid
+      assign savings = 0
+      if on_sale
+        assign savings = compare_price | minus: price | times: 100 | divided_by: compare_price
+      endif
+    -%}
+    <span class="price__badge badge badge--sale" data-price-badge{% unless on_sale %} hidden{% endunless %}>
+      {%- if on_sale -%}{{ 'products.product.save_percent' | t: percent: savings }}{%- endif -%}
+    </span>
+  {%- endif -%}
+</div>

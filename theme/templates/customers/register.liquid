@@ -1,0 +1,34 @@
+<div class="customer section-padding">
+  <div class="page-width page-width--narrow">
+    <h1 class="section-heading" style="text-align:center">{{ 'customer.register.title' | t }}</h1>
+    <div class="customer__box">
+      {%- form 'create_customer', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}
+          <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="contact__row">
+          <div class="field">
+            <label class="field__label" for="RegisterFirstName">{{ 'customer.register.first_name' | t }}</label>
+            <input class="field__input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label class="field__label" for="RegisterLastName">{{ 'customer.register.last_name' | t }}</label>
+            <input class="field__input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="RegisterEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="field__input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="RegisterPassword">{{ 'customer.login.password' | t }}</label>
+          <input class="field__input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn--full">{{ 'customer.register.submit' | t }}</button>
+        <p class="customer__alt">
+          <a href="{{ routes.account_login_url }}" class="link">{{ 'customer.register.have_account' | t }}</a>
+        </p>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

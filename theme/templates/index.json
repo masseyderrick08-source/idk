@@ -1,0 +1,141 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "overlay_opacity": 30,
+        "height": "medium",
+        "alignment": "center",
+        "subheading": "Official cozy companions",
+        "heading": "Snuggle up with your favorite Pokémon",
+        "text": "Ultra-soft plushies, blankets and gifts every trainer will love. Free shipping over $50.",
+        "button_label": "Shop bestsellers"
+      }
+    },
+    "trust": {
+      "type": "trust-badges",
+      "blocks": {
+        "badge-1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping",
+            "text": "On all orders over $50"
+          }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": {
+            "icon": "returns",
+            "title": "30-day returns",
+            "text": "Hassle-free, no questions asked"
+          }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure checkout",
+            "text": "SSL encrypted payments"
+          }
+        },
+        "badge-4": {
+          "type": "badge",
+          "settings": {
+            "icon": "support",
+            "title": "Real human support",
+            "text": "We reply within 24 hours"
+          }
+        }
+      },
+      "block_order": ["badge-1", "badge-2", "badge-3", "badge-4"],
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "subheading": "Trainer favorites",
+        "heading": "Bestsellers",
+        "products_to_show": 8,
+        "columns": 4,
+        "show_view_all": true
+      }
+    },
+    "categories": {
+      "type": "collection-list",
+      "blocks": {
+        "col-1": { "type": "collection", "settings": {} },
+        "col-2": { "type": "collection", "settings": {} },
+        "col-3": { "type": "collection", "settings": {} },
+        "col-4": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["col-1", "col-2", "col-3", "col-4"],
+      "settings": {
+        "subheading": "Find their favorite",
+        "heading": "Shop by category"
+      }
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "left",
+        "subheading": "Why PokeSnug",
+        "heading": "Made to be hugged",
+        "text": "<p>Every plush is crafted with premium ultra-soft fabric, double-stitched seams and child-safe materials — so it survives every adventure, wash after wash.</p>",
+        "button_label": "Shop the collection"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t-1": { "type": "testimonial", "settings": {} },
+        "t-2": { "type": "testimonial", "settings": {} },
+        "t-3": { "type": "testimonial", "settings": {} }
+      },
+      "block_order": ["t-1", "t-2", "t-3"],
+      "settings": {
+        "subheading": "Happy trainers",
+        "heading": "What our customers say"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders ship within 24–48 hours and typically arrive in 3–7 business days. You'll receive a tracking number as soon as your order leaves our warehouse.</p>"
+          }
+        },
+        "q-2": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>You have 30 days to return any item in its original condition for a full refund — no questions asked.</p>"
+          }
+        },
+        "q-3": {
+          "type": "question",
+          "settings": {
+            "question": "Are your plushies safe for kids?",
+            "answer": "<p>Yes! All our products are made with child-safe, hypoallergenic materials and reinforced stitching.</p>"
+          }
+        },
+        "q-4": {
+          "type": "question",
+          "settings": {
+            "question": "How can I contact you?",
+            "answer": "<p>Email us anytime — a real human replies within 24 hours on business days.</p>"
+          }
+        }
+      },
+      "block_order": ["q-1", "q-2", "q-3", "q-4"],
+      "settings": {
+        "subheading": "Need help?",
+        "heading": "Frequently asked questions"
+      }
+    }
+  },
+  "order": ["hero", "trust", "featured", "categories", "story", "testimonials", "faq"]
+}

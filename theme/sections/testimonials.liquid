@@ -1,0 +1,103 @@
+<div class="testimonials section-padding">
+  <div class="page-width">
+    <div class="section-header-row section-header-row--center">
+      <div>
+        {%- if section.settings.subheading != blank -%}
+          <p class="section-subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+        <h2 class="section-heading">{{ section.settings.heading | escape }}</h2>
+      </div>
+    </div>
+
+    <div class="testimonials__grid">
+      {%- for block in section.blocks -%}
+        <blockquote class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-card__stars" aria-label="{{ block.settings.stars }}/5">
+            {%- for i in (1..5) -%}
+              {%- if i <= block.settings.stars -%}
+                {% render 'icon', name: 'star', size: 16 %}
+              {%- else -%}
+                {% render 'icon', name: 'star-empty', size: 16 %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <p class="testimonial-card__quote">{{ block.settings.quote | escape }}</p>
+          <footer class="testimonial-card__author">
+            <span class="testimonial-card__name">{{ block.settings.author | escape }}</span>
+            {%- if block.settings.verified -%}
+              <span class="testimonial-card__verified">{% render 'icon', name: 'check', size: 12 %} {{ 'sections.testimonials.verified' | t }}</span>
+            {%- endif -%}
+          </footer>
+        </blockquote>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "section-testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Happy trainers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What our customers say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Stars",
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Paste a real customer review here — reviews with specific details convert best."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Customer name"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Show 'Verified buyer' tag",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial" },
+        { "type": "testimonial" }
+      ]
+    }
+  ]
+}
+{% endschema %}

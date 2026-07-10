@@ -1,0 +1,23 @@
+<div class="customer section-padding">
+  <div class="page-width page-width--narrow">
+    <h1 class="section-heading" style="text-align:center">{{ 'customer.activate.title' | t }}</h1>
+    <div class="customer__box">
+      <p>{{ 'customer.activate.subtext' | t }}</p>
+      {%- form 'activate_customer_password' -%}
+        {%- if form.errors -%}
+          <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label" for="ActivatePassword">{{ 'customer.login.password' | t }}</label>
+          <input class="field__input" type="password" name="customer[password]" id="ActivatePassword" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="ActivatePasswordConfirm">{{ 'customer.activate.password_confirm' | t }}</label>
+          <input class="field__input" type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn--full">{{ 'customer.activate.submit' | t }}</button>
+        <button type="submit" class="btn btn--secondary btn--full" name="decline">{{ 'customer.activate.decline' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

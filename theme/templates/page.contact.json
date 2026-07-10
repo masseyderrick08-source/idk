@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-form",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Orders ship within 24–48 hours and typically arrive in 3–7 business days.</p>"
+          }
+        },
+        "q-2": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>You have 30 days to return any item in its original condition for a full refund.</p>"
+          }
+        }
+      },
+      "block_order": ["q-1", "q-2"],
+      "settings": {}
+    }
+  },
+  "order": ["main", "faq"]
+}

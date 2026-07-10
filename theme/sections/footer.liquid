@@ -1,0 +1,184 @@
+<footer class="footer">
+  <div class="page-width">
+    <div class="footer__grid">
+      <div class="footer__block footer__block--about">
+        <h2 class="footer__heading">{{ shop.name }}</h2>
+        {%- if section.settings.about_text != blank -%}
+          <p class="footer__text">{{ section.settings.about_text }}</p>
+        {%- endif -%}
+        <ul class="footer__social list-unstyled" role="list">
+          {%- if settings.social_instagram != blank -%}
+            <li><a href="{{ settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">{% render 'icon', name: 'instagram', size: 20 %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_tiktok != blank -%}
+            <li><a href="{{ settings.social_tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok', size: 20 %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_facebook != blank -%}
+            <li><a href="{{ settings.social_facebook }}" aria-label="Facebook" target="_blank" rel="noopener">{% render 'icon', name: 'facebook', size: 20 %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_youtube != blank -%}
+            <li><a href="{{ settings.social_youtube }}" aria-label="YouTube" target="_blank" rel="noopener">{% render 'icon', name: 'youtube', size: 20 %}</a></li>
+          {%- endif -%}
+          {%- if settings.social_twitter != blank -%}
+            <li><a href="{{ settings.social_twitter }}" aria-label="X" target="_blank" rel="noopener">{% render 'icon', name: 'twitter', size: 20 %}</a></li>
+          {%- endif -%}
+        </ul>
+      </div>
+
+      {%- if section.settings.menu_1 != blank -%}
+        <div class="footer__block">
+          <h2 class="footer__heading">{{ section.settings.menu_1_heading | default: section.settings.menu_1.title }}</h2>
+          <ul class="footer__menu list-unstyled" role="list">
+            {%- for link in section.settings.menu_1.links -%}
+              <li><a href="{{ link.url }}" class="footer__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.menu_2 != blank -%}
+        <div class="footer__block">
+          <h2 class="footer__heading">{{ section.settings.menu_2_heading | default: section.settings.menu_2.title }}</h2>
+          <ul class="footer__menu list-unstyled" role="list">
+            {%- for link in section.settings.menu_2.links -%}
+              <li><a href="{{ link.url }}" class="footer__link">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_newsletter -%}
+        <div class="footer__block footer__block--newsletter">
+          <h2 class="footer__heading">{{ section.settings.newsletter_heading }}</h2>
+          {%- if section.settings.newsletter_text != blank -%}
+            <p class="footer__text">{{ section.settings.newsletter_text }}</p>
+          {%- endif -%}
+          {%- form 'customer', class: 'newsletter-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {%- if form.posted_successfully? -%}
+              <p class="newsletter-form__message newsletter-form__message--success" role="status">
+                {% render 'icon', name: 'check', size: 16 %}
+                {{ 'newsletter.success' | t }}
+              </p>
+            {%- else -%}
+              {%- if form.errors -%}
+                <p class="newsletter-form__message newsletter-form__message--error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+              {%- endif -%}
+              <div class="newsletter-form__row">
+                <input
+                  id="FooterNewsletterEmail"
+                  type="email"
+                  name="contact[email]"
+                  class="field__input"
+                  value="{{ form.email }}"
+                  placeholder="{{ 'newsletter.email_placeholder' | t }}"
+                  aria-label="{{ 'newsletter.email_placeholder' | t }}"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  autocomplete="email"
+                  required
+                >
+                <button type="submit" class="btn" name="commit">{{ 'newsletter.submit' | t }}</button>
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__payment">
+        {%- if section.settings.show_payment_icons -%}
+          <span class="visually-hidden">{{ 'footer.payment_methods' | t }}</span>
+          <ul class="footer__payment-list list-unstyled" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li>{{ type | payment_type_svg_tag: class: 'footer__payment-icon' }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <p class="footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'footer.rights' | t }}
+        &middot; <a href="{{ routes.root_url }}">{{ shop.name }}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "section",
+  "class": "section-footer",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "about_text",
+      "label": "About text",
+      "default": "The coziest Pokémon-inspired plushies and gifts, made to be hugged."
+    },
+    {
+      "type": "header",
+      "content": "Menus"
+    },
+    {
+      "type": "text",
+      "id": "menu_1_heading",
+      "label": "Menu 1 heading",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_1",
+      "label": "Menu 1",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "menu_2_heading",
+      "label": "Menu 2 heading",
+      "default": "Help"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Menu 2"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Get 10% off your first order"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Join the club for exclusive drops, restocks and deals."
+    },
+    {
+      "type": "header",
+      "content": "Payment"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

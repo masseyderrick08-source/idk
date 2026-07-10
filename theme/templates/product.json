@@ -1,0 +1,73 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": {} },
+        "rating": { "type": "rating", "settings": {} },
+        "price": {
+          "type": "price",
+          "settings": {
+            "show_tax_note": true
+          }
+        },
+        "variant-picker": { "type": "variant_picker", "settings": {} },
+        "quantity": { "type": "quantity", "settings": {} },
+        "stock": { "type": "stock", "settings": {} },
+        "buy-buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "line_1": "Free shipping on orders over $50",
+            "line_2": "30-day hassle-free returns",
+            "line_3": "Secure encrypted checkout"
+          }
+        },
+        "description": { "type": "description", "settings": {} },
+        "shipping-accordion": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & delivery",
+            "content": "<p>Orders ship within 24–48 hours. Delivery usually takes 3–7 business days with tracking included.</p>"
+          }
+        },
+        "returns-accordion": {
+          "type": "accordion",
+          "settings": {
+            "title": "Returns & guarantee",
+            "content": "<p>Not in love with it? Send it back within 30 days for a full refund — no questions asked.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "rating",
+        "price",
+        "variant-picker",
+        "quantity",
+        "stock",
+        "buy-buttons",
+        "trust",
+        "description",
+        "shipping-accordion",
+        "returns-accordion"
+      ],
+      "settings": {
+        "show_sticky_atc": true
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4
+      }
+    }
+  },
+  "order": ["main", "recommendations"]
+}
