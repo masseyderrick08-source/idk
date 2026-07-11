@@ -14,13 +14,13 @@
         "type": "color",
         "id": "color_text",
         "label": "Text",
-        "default": "#1f2a44"
+        "default": "#14213d"
       },
       {
         "type": "color",
         "id": "color_background",
         "label": "Background",
-        "default": "#fffaf3"
+        "default": "#f6f9ff"
       },
       {
         "type": "color",
@@ -32,7 +32,7 @@
         "type": "color",
         "id": "color_accent",
         "label": "Accent / buttons",
-        "default": "#ee4035"
+        "default": "#2f6fed"
       },
       {
         "type": "color",
@@ -50,7 +50,7 @@
         "type": "color",
         "id": "color_sale",
         "label": "Sale badge",
-        "default": "#ee4035"
+        "default": "#e63946"
       }
     ]
   },

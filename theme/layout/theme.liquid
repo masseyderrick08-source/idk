@@ -74,7 +74,8 @@
         seconds: {{ 'general.countdown.seconds' | t | json }}
       };
       window.themeSettings = {
-        cartType: {{ settings.cart_type | json }}
+        cartType: {{ settings.cart_type | json }},
+        moneyFormat: {{ shop.money_format | json }}
       };
       document.documentElement.classList.add('js');
     </script>

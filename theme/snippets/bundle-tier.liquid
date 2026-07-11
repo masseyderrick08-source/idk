@@ -1,0 +1,45 @@
+{%- comment -%}
+  Renders one bundle quantity tier.
+  Accepts:
+  - qty: {Number} units in this tier
+  - discount: {Number} percent off (0-90)
+  - label: {String} tier label
+  - badge: {String} highlight badge text (optional)
+  - checked: {Boolean} preselected tier
+  - unit_price: {Number} current variant price in cents
+  - section_id: {String}
+{%- endcomment -%}
+{%- liquid
+  assign disc_factor = 100 | minus: discount
+  assign tier_total = unit_price | times: qty | times: disc_factor | divided_by: 100
+  assign tier_compare = unit_price | times: qty
+-%}
+<label class="bundle-tier{% if badge != blank %} bundle-tier--featured{% endif %}">
+  <input
+    type="radio"
+    name="bundle-{{ section_id }}"
+    value="{{ qty }}"
+    data-bundle-tier
+    data-qty="{{ qty }}"
+    data-discount="{{ discount }}"
+    {% if checked %}checked{% endif %}
+  >
+  <span class="bundle-tier__box">
+    {%- if badge != blank -%}
+      <span class="bundle-tier__badge">{{ badge | escape }}</span>
+    {%- endif -%}
+    <span class="bundle-tier__radio" aria-hidden="true"></span>
+    <span class="bundle-tier__info">
+      <span class="bundle-tier__label">{{ label | escape }}</span>
+      {%- if discount > 0 -%}
+        <span class="bundle-tier__save">{{ 'products.product.save_percent' | t: percent: discount }}</span>
+      {%- endif -%}
+    </span>
+    <span class="bundle-tier__price">
+      <span class="bundle-tier__total" data-tier-total>{{ tier_total | money }}</span>
+      {%- if discount > 0 -%}
+        <s class="bundle-tier__compare" data-tier-compare>{{ tier_compare | money }}</s>
+      {%- endif -%}
+    </span>
+  </span>
+</label>

@@ -76,6 +76,7 @@
         "other": "¡Solo quedan {{ count }} en stock — pide pronto!"
       },
       "include_taxes": "Impuestos incluidos.",
+      "secure_payments": "Pago seguro y garantizado",
       "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al pagar.",
       "media_thumbnail": "Cargar imagen {{ index }}",
       "rating_label": "Valorado con {{ rating }} de 5 estrellas",

@@ -1,12 +1,12 @@
 {
   "current": {
-    "color_text": "#1f2a44",
-    "color_background": "#fffaf3",
+    "color_text": "#14213d",
+    "color_background": "#f6f9ff",
     "color_card": "#ffffff",
-    "color_accent": "#ee4035",
+    "color_accent": "#2f6fed",
     "color_accent_text": "#ffffff",
     "color_secondary": "#ffcb05",
-    "color_sale": "#ee4035",
+    "color_sale": "#e63946",
     "font_heading": "poppins_n4",
     "font_body": "assistant_n4",
     "page_width": 1300,

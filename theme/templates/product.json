@@ -4,7 +4,12 @@
       "type": "main-product",
       "blocks": {
         "title": { "type": "title", "settings": {} },
-        "rating": { "type": "rating", "settings": {} },
+        "social-proof": {
+          "type": "social_proof",
+          "settings": {
+            "text": "⭐⭐⭐⭐⭐ Trusted by 200+ verified customers"
+          }
+        },
         "price": {
           "type": "price",
           "settings": {
@@ -12,7 +17,25 @@
           }
         },
         "variant-picker": { "type": "variant_picker", "settings": {} },
-        "quantity": { "type": "quantity", "settings": {} },
+        "bundle": {
+          "type": "bundle",
+          "settings": {
+            "heading": "Bundle & save",
+            "tier1_qty": 1,
+            "tier1_discount": 0,
+            "tier1_label": "1 onesie",
+            "tier2_enabled": true,
+            "tier2_qty": 2,
+            "tier2_discount": 10,
+            "tier2_label": "2 onesies — twin up!",
+            "tier2_badge": "Most popular",
+            "tier3_enabled": true,
+            "tier3_qty": 3,
+            "tier3_discount": 15,
+            "tier3_label": "3 onesies — squad pack",
+            "tier3_badge": "Best value"
+          }
+        },
         "stock": { "type": "stock", "settings": {} },
         "buy-buttons": {
           "type": "buy_buttons",
@@ -20,12 +43,20 @@
             "show_dynamic_checkout": true
           }
         },
+        "payments": { "type": "payments", "settings": {} },
+        "guarantee": {
+          "type": "guarantee",
+          "settings": {
+            "title": "30-Day Money-Back Guarantee",
+            "text": "Not in love with it? Return it within 30 days for a full refund — no questions asked."
+          }
+        },
         "trust": {
           "type": "trust",
           "settings": {
-            "line_1": "Free shipping on orders over $50",
-            "line_2": "30-day hassle-free returns",
-            "line_3": "Secure encrypted checkout"
+            "line_1": "Free worldwide shipping on all orders",
+            "line_2": "30-day money-back guarantee",
+            "line_3": "Fast processing — ships within 24 hours"
           }
         },
         "description": { "type": "description", "settings": {} },
@@ -33,29 +64,39 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & delivery",
-            "content": "<p>Orders ship within 24–48 hours. Delivery usually takes 3–7 business days with tracking included.</p>"
+            "content": "<p>Orders are processed within 24 hours (1–3 business days max). Delivery takes 7–15 business days depending on your location, with tracking included on every order.</p>"
           }
         },
         "returns-accordion": {
           "type": "accordion",
           "settings": {
             "title": "Returns & guarantee",
-            "content": "<p>Not in love with it? Send it back within 30 days for a full refund — no questions asked.</p>"
+            "content": "<p>You're covered by our 30-day money-back guarantee. Not in love with it? Send it back for a full refund — no questions asked.</p>"
+          }
+        },
+        "size-accordion": {
+          "type": "accordion",
+          "settings": {
+            "title": "Size guide",
+            "content": "<p>S: height 150–160 cm · M: 160–170 cm · L: 170–175 cm · XL: 175–180 cm. Please allow 2–3 cm difference due to manual measurement. Between sizes? We recommend sizing up for extra coziness.</p>"
           }
         }
       },
       "block_order": [
         "title",
-        "rating",
+        "social-proof",
         "price",
         "variant-picker",
-        "quantity",
+        "bundle",
         "stock",
         "buy-buttons",
+        "payments",
+        "guarantee",
         "trust",
         "description",
         "shipping-accordion",
-        "returns-accordion"
+        "returns-accordion",
+        "size-accordion"
       ],
       "settings": {
         "show_sticky_atc": true
@@ -64,7 +105,7 @@
     "recommendations": {
       "type": "product-recommendations",
       "settings": {
-        "heading": "You may also like",
+        "heading": "Complete the look",
         "products_to_show": 4
       }
     }

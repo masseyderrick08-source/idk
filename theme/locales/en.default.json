@@ -76,6 +76,7 @@
         "other": "Only {{ count }} left in stock — order soon!"
       },
       "include_taxes": "Tax included.",
+      "secure_payments": "Guaranteed safe & secure checkout",
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
       "media_thumbnail": "Load image {{ index }}",
       "rating_label": "Rated {{ rating }} out of 5 stars",

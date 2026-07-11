@@ -10,6 +10,22 @@
   function $(selector, ctx) { return (ctx || document).querySelector(selector); }
   function $$(selector, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(selector)); }
 
+  function formatMoney(cents) {
+    var format = settings.moneyFormat || '${{amount}}';
+    var match = format.match(/\{\{\s*(\w+)\s*\}\}/);
+    var key = match ? match[1] : 'amount';
+    var noDecimals = key.indexOf('no_decimals') !== -1;
+    var commaSeparator = key.indexOf('comma_separator') !== -1;
+    var decimals = noDecimals ? 0 : 2;
+    var thousands = commaSeparator ? '.' : ',';
+    var decimal = commaSeparator ? ',' : '.';
+    var fixed = (cents / 100).toFixed(decimals);
+    var parts = fixed.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
+    var value = parts.length > 1 ? parts[0] + decimal + parts[1] : parts[0];
+    return format.replace(/\{\{\s*\w+\s*\}\}/, value);
+  }
+
   /* ---------- Announcement bar rotation ---------- */
   $$('[data-announcement-bar]').forEach(function (bar) {
     var slides = $$('.announcement-bar__slide', bar);
@@ -287,6 +303,52 @@
     var picker = $('[data-variant-picker]', section);
     var form = $('[data-product-form]', section);
     var stickyBar = $('[data-sticky-atc]', section);
+    var bundle = $('[data-bundle]', section);
+
+    function currentVariant() {
+      if (!form || !variants.length) return variants[0] || null;
+      var idInput = $('[data-variant-id]', form);
+      var id = idInput ? parseInt(idInput.value, 10) : null;
+      return variants.find(function (v) { return v.id === id; }) || variants[0] || null;
+    }
+
+    /* Bundle quantity tiers */
+    function updateBundlePrices(variant) {
+      if (!bundle || !variant) return;
+      $$('input[data-bundle-tier]', bundle).forEach(function (input) {
+        var qty = parseInt(input.dataset.qty, 10) || 1;
+        var discount = parseInt(input.dataset.discount, 10) || 0;
+        var tier = input.closest('.bundle-tier');
+        if (!tier) return;
+        var total = Math.round(variant.price * qty * (100 - discount) / 100);
+        var totalEl = $('[data-tier-total]', tier);
+        var compareEl = $('[data-tier-compare]', tier);
+        if (totalEl) totalEl.textContent = formatMoney(total);
+        if (compareEl) compareEl.textContent = formatMoney(variant.price * qty);
+      });
+    }
+
+    function applyBundleQuantity() {
+      if (!bundle || !form) return;
+      var checked = $('input[data-bundle-tier]:checked', bundle);
+      if (!checked) return;
+      var qty = parseInt(checked.dataset.qty, 10) || 1;
+      var qtyInput = $('input[name="quantity"][data-quantity-value]', section);
+      if (!qtyInput) qtyInput = $('input[name="quantity"]', form);
+      if (!qtyInput) {
+        qtyInput = document.createElement('input');
+        qtyInput.type = 'hidden';
+        qtyInput.name = 'quantity';
+        form.appendChild(qtyInput);
+      }
+      qtyInput.value = qty;
+    }
+
+    if (bundle) {
+      bundle.addEventListener('change', applyBundleQuantity);
+      applyBundleQuantity();
+      updateBundlePrices(currentVariant());
+    }
 
     function findVariant() {
       var selected = [];
@@ -371,6 +433,9 @@
 
       /* media */
       if (variant && variant.mediaId) activateMedia(variant.mediaId);
+
+      /* bundle tiers */
+      if (variant) updateBundlePrices(variant);
 
       /* sticky bar */
       if (stickyBar && variant) {

@@ -8,19 +8,19 @@
         "announcement-1": {
           "type": "announcement",
           "settings": {
-            "text": "🚚 FREE shipping on orders over $50"
+            "text": "🚚 Free Worldwide Shipping on All Orders"
           }
         },
         "announcement-2": {
           "type": "announcement",
           "settings": {
-            "text": "⭐ Loved by thousands of trainers worldwide"
+            "text": "🔒 30-Day Money-Back Guarantee"
           }
         },
         "announcement-3": {
           "type": "announcement",
           "settings": {
-            "text": "🎁 30-day hassle-free returns"
+            "text": "📦 Fast Processing — Ships Within 24 Hours"
           }
         }
       },

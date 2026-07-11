@@ -1,58 +1,53 @@
 # PokeSnug — Max Conversion (Tema Shopify OS 2.0)
 
-Tema Shopify completo construido desde cero y optimizado al máximo para **conversión**.
+Tema Shopify construido desde cero para una **tienda de un solo producto tipo dropshipping**
+(basado en pokesnug.com y su PokeSnug Onesie), optimizado al máximo para conversión y confianza.
 El zip importable está en [`dist/pokesnug-max-conversion.zip`](dist/pokesnug-max-conversion.zip).
 
 ## Cómo instalarlo
 
 1. En tu admin de Shopify ve a **Tienda online → Temas**.
-2. Pulsa **Añadir tema → Subir archivo zip**.
-3. Sube `dist/pokesnug-max-conversion.zip`.
-4. Pulsa **Personalizar** para asignar tu logo, menú, colección destacada e imágenes.
-5. Cuando esté listo, pulsa **Publicar**.
+2. Pulsa **Añadir tema → Subir archivo zip** y sube `dist/pokesnug-max-conversion.zip`.
+3. Pulsa **Personalizar**: sube tu logo, la imagen de portada (foto lifestyle del onesie) y asigna el producto al botón del hero.
+4. **Publica** el tema.
 
-Tus productos, colecciones, páginas y pedidos viven en Shopify Admin, así que
-aparecen automáticamente al activar el tema — no se pierde nada.
+## Estructura tipo dropshipping de 1 producto
 
-## Optimizaciones de conversión incluidas
+**Home = solo portada + botón.** La página de inicio es únicamente un hero a pantalla
+completa con el titular "Cozy up with PokeSnug", chips de confianza (envío gratis /
+garantía 30 días / envío en 24 h) y un botón grande que lleva directo a la página del
+producto. El botón enlaza automáticamente a tu primer producto aunque no configures
+nada — no hay clics muertos.
 
-**En toda la tienda**
-- Barra de anuncios rotativa (envío gratis / prueba social / devoluciones).
-- Header sticky con carrito tipo drawer (el cliente nunca abandona la página).
-- Barra de progreso de **envío gratis** en el carrito ("Te faltan X€ para el envío GRATIS").
-- Popup de captura de email con descuento (retrasado y con frecuencia configurable).
-- Badges de confianza (envío, devoluciones, pago seguro, soporte humano).
-- Iconos de métodos de pago en el footer.
+**Página de producto = la máquina de vender:**
+- **Bundle & Save** (compra por cantidad): 1x precio normal, 2x −10% "Most popular",
+  3x −15% "Best value". Cantidades, descuentos, textos y badges configurables desde el
+  editor. Al elegir un nivel se ajusta la cantidad del carrito y los precios se
+  recalculan al cambiar de variante.
+  ⚠️ **Importante:** crea también el descuento automático real en
+  *Admin → Descuentos → Importe de descuento en productos → automático, con cantidad mínima*
+  para que el % se aplique de verdad en el checkout.
+- Prueba social bajo el título ("⭐⭐⭐⭐⭐ Trusted by 200+ verified customers" — editable).
+- Precio con tachado y badge de ahorro ("SAVE 13%").
+- Selector de variantes tipo píldora (28 personajes × tallas, como pokesnug.com).
+- Indicador de escasez real por inventario + cuenta atrás de oferta opcional.
+- **Caja de garantía** de 30 días + **iconos de pago** (Visa, PayPal, Klarna…) bajo el botón.
+- Sticky add-to-cart al hacer scroll, botón dinámico "Buy it now".
+- Acordeones: envío (24 h / 7–15 días con tracking), devoluciones y **guía de tallas**.
 
-**Página de producto**
-- Botón *Añadir al carrito* + botón de pago dinámico (*Buy it now*).
-- **Sticky add-to-cart** que aparece al hacer scroll (móvil y escritorio).
-- Indicador de escasez real ("¡Solo quedan X en stock!") basado en el inventario.
-- Cuenta atrás de oferta configurable por fecha.
-- Badge de ahorro ("-30%") y precio tachado.
-- Estrellas de reseñas (metafields estándar `reviews.rating` — compatible con apps de reseñas).
-- Selector de variantes tipo píldora con actualización instantánea de precio/stock/imagen.
-- Acordeones de envío y devoluciones (manejo de objeciones).
-- Recomendaciones "También te puede gustar".
-
-**Catálogo y home**
-- Grid de productos con quick-add AJAX, segunda imagen al hover y badges de oferta.
-- Filtros y ordenación nativos de Shopify en colecciones.
-- Home completa: hero, badges, bestsellers, categorías, historia de marca, testimonios y FAQ.
-
-**Rendimiento y SEO**
-- CSS y JS propios, sin frameworks ni librerías externas (~30 KB en total).
-- Imágenes responsive con `srcset` y lazy-loading.
-- Metaetiquetas Open Graph / Twitter y HTML semántico accesible.
-- Traducciones incluidas: inglés (por defecto) y español.
+**Confianza en toda la tienda** (clave en una tienda nueva):
+- Barra rotativa: "🚚 Free Worldwide Shipping" / "🔒 30-Day Money-Back Guarantee" / "📦 Ships Within 24 Hours".
+- Carrito drawer con barra de envío gratis y sellos de seguridad.
+- Iconos de métodos de pago en el footer y popup de email con descuento.
+- Paleta azul/blanco tipo Pokémon como la web original.
 
 ## Configuración recomendada tras instalar
 
-1. **Ajustes del tema → Conversion boosters**: pon el umbral de envío gratis igual a tu tarifa real.
-2. **Secciones de la home**: asigna la colección de bestsellers y las 4 categorías.
-3. **Testimonios**: sustituye los textos de ejemplo por reseñas reales de clientes.
-4. **Popup**: crea un código de descuento del 10% en Shopify y menciónalo en el texto.
-5. Sube tu logo y favicon en **Ajustes del tema**.
+1. Sube la **imagen de portada** del hero (foto real del producto en uso convierte más).
+2. Asigna el **producto** en la sección Hero (o déjalo automático).
+3. Crea el **descuento automático por cantidad** que coincida con los bundles (2+ → 10%, 3+ → 15%).
+4. Crea un código de descuento del 10% para el popup de email.
+5. Ajusta las afirmaciones de confianza a lo que realmente ofreces (garantía, plazos).
 
 ## Estructura
 
