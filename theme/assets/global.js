@@ -541,28 +541,41 @@
 
   /* ---------- Email popup ---------- */
   var popup = $('[data-popup]');
-  if (popup && !designMode) {
-    var storageKey = 'pokesnug-popup-dismissed';
-    var dismissedUntil = 0;
-    try { dismissedUntil = parseInt(localStorage.getItem(storageKey), 10) || 0; } catch (err) {}
+  if (popup) {
+    var popupStorageKey = 'pokesnug-popup-dismissed';
 
-    if (Date.now() > dismissedUntil) {
-      setTimeout(function () {
-        popup.hidden = false;
-        requestAnimationFrame(function () { popup.classList.add('is-visible'); });
-      }, parseInt(popup.dataset.popupDelay, 10) || 8000);
-    }
-
-    function dismissPopup() {
+    var showPopup = function () {
+      popup.hidden = false;
+      requestAnimationFrame(function () { popup.classList.add('is-visible'); });
+    };
+    var hidePopup = function () {
       popup.classList.remove('is-visible');
       setTimeout(function () { popup.hidden = true; }, 300);
+    };
+    var dismissPopup = function () {
+      hidePopup();
       var days = parseInt(popup.dataset.popupFrequency, 10) || 7;
-      try { localStorage.setItem(storageKey, String(Date.now() + days * 86400000)); } catch (err) {}
-    }
+      try { localStorage.setItem(popupStorageKey, String(Date.now() + days * 86400000)); } catch (err) {}
+    };
 
     popup.addEventListener('click', function (e) {
       if (e.target === popup || e.target.closest('[data-popup-close]')) dismissPopup();
     });
+
+    if (designMode) {
+      document.addEventListener('shopify:section:select', function (e) {
+        if (e.target.querySelector('[data-popup]')) showPopup();
+      });
+      document.addEventListener('shopify:section:deselect', function (e) {
+        if (e.target.querySelector('[data-popup]')) hidePopup();
+      });
+    } else {
+      var dismissedUntil = 0;
+      try { dismissedUntil = parseInt(localStorage.getItem(popupStorageKey), 10) || 0; } catch (err) {}
+      if (Date.now() > dismissedUntil) {
+        setTimeout(showPopup, parseInt(popup.dataset.popupDelay, 10) || 8000);
+      }
+    }
   }
 
   /* ---------- Customer addresses ---------- */

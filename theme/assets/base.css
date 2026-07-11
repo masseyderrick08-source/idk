@@ -31,6 +31,10 @@ input, select, textarea { font-family: inherit; font-size: 1.5rem; }
 summary { cursor: pointer; list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
+/* The [hidden] attribute must always win, even over display rules below
+   (an invisible fixed-position element would otherwise swallow all clicks) */
+[hidden] { display: none !important; }
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -521,6 +525,7 @@ a.announcement-bar__message:hover { text-decoration: underline; }
   transition: opacity 0.3s ease;
 }
 .popup.is-visible { opacity: 1; }
+.popup:not(.is-visible) { pointer-events: none; }
 .popup__dialog {
   background: var(--color-card);
   border-radius: var(--radius);
